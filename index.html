@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://scanium.pro/">
+  <title>Scanium.Pro — маркировка товаров</title>
+  <meta name="description" content="Scanium.Pro — система для маркировки товаров: заказы, коды маркировки, этикетки, сборка и отгрузка в одном окне.">
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-soft: #142c4d;
+      --accent: #2f6bff;
+      --accent-hover: #1f55d6;
+      --text: #1b2433;
+      --muted: #5b6b82;
+      --line: #e3e8f0;
+      --bg: #f6f8fc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; }
+
+    .site-header {
+      padding: 22px 0;
+    }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #0ea5a5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    main { flex: 1; display: flex; align-items: center; padding: 32px 0 64px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+      width: 100%;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #eaf0ff;
+      color: var(--accent-hover);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.15);
+    }
+    h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: var(--navy);
+    }
+    .lead {
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 32px;
+      max-width: 560px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(47, 107, 255, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(47, 107, 255, 0.34);
+    }
+    .btn-ghost {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover { border-color: #c9d3e3; transform: translateY(-1px); }
+    .actions small { display: block; width: 100%; color: var(--muted); font-size: 13px; }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(11, 31, 58, 0.05);
+    }
+    .card .icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: #eef3ff;
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+    .card p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; }
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .features { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Scanium.Pro">
+        <span class="brand-mark">S</span>
+        Scanium.Pro
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div>
+          <span class="badge"><span class="dot"></span>Система маркировки товаров</span>
+          <h1>Маркировка товаров без ручной рутины</h1>
+          <p class="lead">
+            Заказы, коды маркировки, печать этикеток, сборка и отгрузка —
+            в одной системе для брендов и производителей.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://app.scanium.pro/login">Войти в систему</a>
+            <a class="btn btn-ghost" href="https://app.scanium.pro/register">Регистрация</a>
+            <small>Для действующих клиентов и партнёров доступ уже открыт.</small>
+          </div>
+        </div>
+
+        <div class="features" aria-label="Возможности системы">
+          <div class="card">
+            <div class="icon" aria-hidden="true">1</div>
+            <h3>Заказы и коды</h3>
+            <p>Импорт заказов, загрузка и привязка кодов маркировки к товарам.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">2</div>
+            <h3>Этикетки</h3>
+            <p>Печать этикеток CCSS1 и товаров, собственный дизайнер этикеток.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">3</div>
+            <h3>Сборка</h3>
+            <p>Иерархическое сканирование и контроль вложений по упаковкам.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">4</div>
+            <h3>Отгрузка и отчёты</h3>
+            <p>Отгрузка по рецептам и прозрачные отчёты по сканированию.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;width:100%;">
+      <span>© 2026 Scanium.Pro. Все права защищены.</span>
+      <span>Предварительная версия сайта. Полная версия — скоро.</span>
+    </div>
+  </footer>
+</body>
+</html>
